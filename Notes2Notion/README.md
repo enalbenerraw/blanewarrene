@@ -10,7 +10,7 @@ A macOS tool that exports Apple Notes to Notion-importable Markdown files with f
 - YAML frontmatter with metadata (title, dates, folder)
 - Automatic ZIP packaging for Notion import
 - Interactive CLI with progress tracking
-- **Notes2NotionUX** — native macOS app with GUI dialogs (no Terminal required)
+- **Notes2NotionUX**: native macOS app with GUI dialogs (no Terminal required)
 
 ## Requirements
 
@@ -41,7 +41,7 @@ pip install -e .
 
 ### GUI App (Notes2NotionUX)
 
-For users who prefer a graphical interface — no Terminal required.
+For users who prefer a graphical interface, with no Terminal required.
 
 **Install once:**
 
@@ -66,10 +66,10 @@ notes2notion
 
 The interactive CLI will guide you through:
 
-1. **Folder selection** — export all notes or pick specific folders
-2. **Output directory** — defaults to `~/Desktop/notes2notion_export`
-3. **Export** — extracts notes, copies attachments, converts to Markdown
-4. **ZIP creation** — produces a ready-to-upload ZIP file
+1. **Folder selection**: export all notes or pick specific folders
+2. **Output directory**: defaults to `~/Desktop/notes2notion_export`
+3. **Export**: extracts notes, copies attachments, converts to Markdown
+4. **ZIP creation**: produces a ready-to-upload ZIP file
 
 ### Batch Mode
 

@@ -14,11 +14,11 @@ Items to address before publishing the extension to the Chrome Web Store.
 
   If the mark is ever revised, check the 16 first and let it set the constraint. Sizes: 529B / 992B / 2.2KB / 1.7KB.
 
-- [ ] **[owner]** Re-tag `meeting-prep-v0.2.1` to publish the release. The release workflow globs in any non-`.md` file, so the icons ship without workflow changes.
+- [x] **[owner]** Re-tag `meeting-prep-v0.2.1` to publish the release. The release workflow globs in any non-`.md` file, so the icons ship without workflow changes.
 
 ## Depends on
 
-- **A live `blanewarrene.com/plugins` page.** Status as of 2026-08-13: **draft created, not published** (page id 193461819, slug `plugins`). Owner still has to review it, publish it, and set the Yoast title/description by hand, because the WP.com API silently drops `_yoast_wpseo_*` on pages (it accepts them on posts, so this is a page-specific gap, not a permissions problem).
+- [x] **A live `blanewarrene.com/plugins` page.** Resolved: the page is published and returns 200 as of 2026-12-20. Original note, as of 2026-08-13: **draft created, not published** (page id 193461819, slug `plugins`). Owner still has to review it, publish it, and set the Yoast title/description by hand, because the WP.com API silently drops `_yoast_wpseo_*` on pages (it accepts them on posts, so this is a page-specific gap, not a permissions problem).
 
   Until that page is published, `blanewarrene.com/plugins` **301s to `/plugins-privacy/`**, so the extension's lite/web CTA footer lands the reader on a privacy policy rather than a plugins page. The site's own header nav has the same bug, since it links `/plugins` too. Publishing the draft fixes both at once, because the redirect only happens while no page owns the `plugins` slug.
 
