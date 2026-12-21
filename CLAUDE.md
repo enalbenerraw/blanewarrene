@@ -23,7 +23,7 @@ The marketplace manifest at the repo root makes the plugin installable by any Cl
 
 - **No em dashes.** Use commas, parentheses, or sentence breaks instead. This is a non-negotiable style rule.
 - **CxO-appropriate tone.** Direct, evidence-led, never sycophantic. The audience is VP of Product, Head of Product, CPO at acquiring companies. Speak peer to peer.
-- **Attribution footer on every generated deliverable.** Each skill must end produced markdown with: `Created by Blane Warrene, blanewarrene.com`. One string across every plugin, with no per-plugin variant, so it cannot drift. blanewarrene.com is the canonical home; Substack syndicates and is linked from the root README, not from deliverables.
+- **Attribution footer on every generated deliverable.** Each skill must end produced markdown with: `Created by Blane Warrene, blanewarrene.com`. One string across every plugin, with no per-plugin variant, so it cannot drift. blanewarrene.com is the canonical home; Substack syndicates and is linked from the root README, not from deliverables. **Exception: `chief-of-staff`.** Its output is the user's own private working pages (plans, reviews, briefs, ledger rows), so its skills add no footer. Its README and release notes still carry it.
 - **Reference templates over generation.** Each SKILL.md uses progressive disclosure: lean instructions in the body, detailed templates in `references/`. Do not regenerate templates Claude already has on disk.
 - **Imperative voice in SKILL.md bodies.** Write skill bodies as instructions FOR Claude (verb-first directives), not user-facing documentation.
 
@@ -71,9 +71,10 @@ Each plugin versions and ships independently using a plugin-specific tag prefix.
 | `comparative-landscape-brief` | `clb-v<version>` | `.github/workflows/release-clb.yml` |
 | `ai-adoption-os` | `adopt-v<version>` | `.github/workflows/release-adopt.yml` |
 | `four-agent-fleet` | `fleet-v<version>` | `.github/workflows/release-fleet.yml` |
+| `chief-of-staff` | `cos-v<version>` | `.github/workflows/release-cos.yml` |
 | `meeting-prep-capture` (Chrome extension) | `meeting-prep-v<version>` | `.github/workflows/release-meeting-prep.yml` |
 
-The release workflows trigger on the short prefix tags above (`pia-v*`, `interview-v*`, `clb-v*`, `adopt-v*`, `fleet-v*`, `meeting-prep-v*`). That short prefix is the convention; the tag you push must use it or no workflow fires.
+The release workflows trigger on the short prefix tags above (`pia-v*`, `interview-v*`, `clb-v*`, `adopt-v*`, `fleet-v*`, `cos-v*`, `meeting-prep-v*`). That short prefix is the convention; the tag you push must use it or no workflow fires.
 
 The `meeting-prep-capture` extension is not a marketplace plugin. Its workflow validates the manifest (must be Manifest V3), enforces that the tag matches `manifest.json` `version`, then zips the loadable extension (manifest at the zip root, docs excluded) and attaches it to a GitHub release for upload to the Chrome Web Store. There is no `marketplace.json` entry to sync for it.
 

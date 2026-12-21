@@ -10,14 +10,14 @@ AI-forward product and operations systems: prompt recipes, Claude Code plugins, 
 **In the seat.** Chief Product and Technology Officer at [Omatic Software](https://omaticsoftware.com), owning product, engineering, and platform strategy. The problem is data integration for nonprofit and social good organizations: getting fundraising, CRM, and operational systems to agree on the truth so teams can act on what they know.
 
 **On my own time.**
-- 🧩 Five Claude Code plugins shipping from one marketplace, versioned and released independently
+- 🧩 Six Claude Code plugins shipping from one marketplace, versioned and released independently
 - 🔌 A Chrome extension that captures meeting context and hands it off to the interview-prep plugin
 - 📚 Prompt recipes for GTM intelligence, competitive briefs, and executive briefings
 - 🤝 Simplifying how product managers build Claude Skills and Gemini Gems, and use GitHub and AI
 
 ## Claude Code Plugins
 
-Five plugins ship from one marketplace. Add the marketplace once, then install whichever you want:
+Six plugins ship from one marketplace. Add the marketplace once, then install whichever you want:
 
 ```bash
 claude plugin marketplace add enalbenerraw/blanewarrene
@@ -26,6 +26,7 @@ claude plugin install job-interview-meeting-preparation@blanewarrene-marketplace
 claude plugin install comparative-landscape-brief@blanewarrene-marketplace
 claude plugin install ai-adoption-os@blanewarrene-marketplace
 claude plugin install four-agent-fleet@blanewarrene-marketplace
+claude plugin install chief-of-staff@blanewarrene-marketplace
 ```
 
 Or from inside a Claude Code session, add the marketplace and browse:
@@ -43,6 +44,7 @@ Run `/reload-plugins` after installing or updating. Plugin changes do not take e
 | [Market Intelligence](plugins/comparative-landscape-brief/) | Five skills sharing one verified research subagent: compare 3 to 8 entities side by side, brief one company in depth, build a landscape and battle card as styled HTML, run a competitive wedge analysis against a named rival, or prepare for a specific commercial call. Every quantitative claim gets a third-party verification pass. Installs as `comparative-landscape-brief`. |
 | [AI Adoption OS](plugins/ai-adoption-os/) | Turn AI curiosity into a working plan at a 25 to 150 person company. Four skills an operator runs standalone or in sequence: inventory the tool stack and find where AI fits, survey employees to surface the AI use already happening, build a prompt cookbook for your vertical, and assemble an internal enablement course. Each interviews you first and produces a completed document, not a blank template. |
 | [Four-Agent Fleet](plugins/four-agent-fleet/) | Four subagents with hard role boundaries and cost-aware routing: a Haiku explorer finds things, a Sonnet implementer makes scoped changes, an Opus reviewer plans and checks diffs, and a Sonnet researcher pulls sourced answers from the web and Notion, each at a set effort level with a length-capped report. Packages the Claude Code system from [A Four-Agent Starter Fleet for Claude Code](https://blanewarrene.com/2026/06/24/a-four-agent-starter-fleet-for-claude-code/), with cost awareness inspired by Uday Kamath's [From $19 to $0.16](https://udaykamath.substack.com/p/from-19-to-016-a-step-by-step-guide). Installs in Claude Desktop through Cowork. |
+| [Chief of Staff](plugins/chief-of-staff/) | A private chief of staff on Claude Code and Notion. Six skills: set up the workspace, keep a ledger of every ask and promise from your own sent mail and Slack, prep each 1:1 around the person rather than their status, and write daily plans, weekly plans and weekly reviews that read each other. Writes only to your private Notion, and never sends, posts or schedules anything. |
 
 Plugin privacy policy: [blanewarrene.com/plugins-privacy](https://blanewarrene.com/plugins-privacy/).
 

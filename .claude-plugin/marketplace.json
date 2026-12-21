@@ -111,6 +111,27 @@
       "author": {
         "name": "Blane Warrene"
       }
+    },
+    {
+      "name": "chief-of-staff",
+      "displayName": "Chief of Staff",
+      "source": "./plugins/chief-of-staff",
+      "description": "A private chief of staff for leaders, built on Claude Code and Notion. Six skills: set up the Notion workspace, keep a commitments ledger from your own sent messages, prep each 1:1 around the person, and write daily plans, weekly plans and weekly reviews that read from each other. Reads your calendar, mail and Slack. Writes only to your private Notion, and never sends, posts or schedules anything.",
+      "version": "0.1.0",
+      "category": "leadership-operations",
+      "tags": [
+        "chief-of-staff",
+        "notion",
+        "commitments",
+        "one-on-one",
+        "weekly-review",
+        "planning"
+      ],
+      "homepage": "https://blanewarrene.com",
+      "license": "MIT",
+      "author": {
+        "name": "Blane Warrene"
+      }
     }
   ]
 }
