@@ -1,0 +1,150 @@
+name: Release Chief of Staff plugin
+
+on:
+  push:
+    tags:
+      - 'cos-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  package-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Validate plugin manifest
+        run: |
+          MANIFEST="plugins/chief-of-staff/.claude-plugin/plugin.json"
+          if [ ! -f "$MANIFEST" ]; then
+            echo "ERROR: plugin.json not found at $MANIFEST"
+            exit 1
+          fi
+          python3 -m json.tool "$MANIFEST" > /dev/null
+          echo "plugin.json is valid JSON"
+
+      - name: Extract plugin version
+        id: version
+        run: |
+          VERSION=$(python3 -c "import json; print(json.load(open('plugins/chief-of-staff/.claude-plugin/plugin.json'))['version'])")
+          TAG_VERSION="${GITHUB_REF_NAME#cos-v}"
+          echo "manifest_version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag_version=$TAG_VERSION" >> "$GITHUB_OUTPUT"
+          echo "Manifest version: $VERSION"
+          echo "Tag version: $TAG_VERSION"
+          if [ "$VERSION" != "$TAG_VERSION" ]; then
+            echo "WARNING: tag ($TAG_VERSION) does not match manifest version ($VERSION)"
+            echo "Continuing, but consider keeping them in sync."
+          fi
+
+      - name: Verify all skills have frontmatter
+        run: |
+          for skill_md in plugins/chief-of-staff/skills/*/SKILL.md; do
+            if ! head -5 "$skill_md" | grep -q "^name:"; then
+              echo "ERROR: missing 'name:' frontmatter in $skill_md"
+              exit 1
+            fi
+            echo "OK: $skill_md"
+          done
+
+      - name: Check for em dashes (style rule)
+        run: |
+          if grep -r "—" plugins/chief-of-staff/ > /dev/null 2>&1; then
+            echo "ERROR: found em dashes in plugin content (style rule violation)"
+            grep -rn "—" plugins/chief-of-staff/ | head -10
+            exit 1
+          fi
+          echo "PASS: no em dashes found"
+
+      - name: Sync marketplace.json on main
+        run: |
+          PLUGIN_VERSION="${{ steps.version.outputs.manifest_version }}"
+          git worktree add /tmp/main-worktree main
+          cd /tmp/main-worktree
+          MARKETPLACE_FILE=".claude-plugin/marketplace.json"
+          CURRENT=$(python3 -c "import json; d=json.load(open('$MARKETPLACE_FILE')); print([p['version'] for p in d['plugins'] if p['name']=='chief-of-staff'][0])")
+          if [ "$CURRENT" = "$PLUGIN_VERSION" ]; then
+            echo "marketplace.json already at $PLUGIN_VERSION; no update needed"
+            exit 0
+          fi
+          python3 -c "
+          import json
+          path = '$MARKETPLACE_FILE'
+          with open(path) as f:
+              data = json.load(f)
+          for p in data['plugins']:
+              if p['name'] == 'chief-of-staff':
+                  p['version'] = '$PLUGIN_VERSION'
+          with open(path, 'w') as f:
+              json.dump(data, f, indent=2)
+              f.write('\n')
+          "
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$MARKETPLACE_FILE"
+          git commit -m "Sync marketplace.json to chief-of-staff v$PLUGIN_VERSION"
+          git push origin main
+
+      - name: Package plugin
+        run: |
+          cd plugins/chief-of-staff
+          zip -r "/tmp/chief-of-staff.plugin" . -x "*.DS_Store"
+          ls -la /tmp/chief-of-staff.plugin
+
+      - name: Also create versioned filename
+        run: |
+          cp "/tmp/chief-of-staff.plugin" "/tmp/chief-of-staff-v${{ steps.version.outputs.tag_version }}.plugin"
+          ls -la /tmp/*.plugin
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v3
+        with:
+          name: "Chief of Staff ${{ github.ref_name }}"
+          body: |
+            **Chief of Staff** ${{ github.ref_name }}
+
+            A private chief of staff for leaders, built on Claude Code and Notion. Plans your week and day, preps each 1:1 around the person, reviews the week, and keeps a ledger of every ask and promise from your own sent messages. Writes only to your private Notion; never sends, posts or schedules anything.
+
+            ## Install
+
+            Download `chief-of-staff.plugin` below, then in Claude Code:
+
+            1. Open the plugin install panel
+            2. Drop in the `.plugin` file
+            3. Confirm install
+            4. Run `/chief-of-staff:setup`
+
+            | Skill | Your question |
+            |-------|---------------|
+            | `setup` | Get me started |
+            | `commitments-ledger` | What did I promise, and what am I owed? |
+            | `1on1-prep` | What does this person need from our time? |
+            | `daily-plan` | What matters today? |
+            | `weekly-plan` | What is this week for? |
+            | `weekly-review` | What actually happened? |
+
+            Requires the Notion connector. Calendar, mail and Slack are optional.
+
+            ## Marketplace install
+
+            ```bash
+            claude plugin marketplace add enalbenerraw/blanewarrene
+            claude plugin install chief-of-staff@blanewarrene-marketplace
+            ```
+
+            ## What's in this release
+
+            See `plugins/chief-of-staff/README.md` for full details.
+
+            ---
+
+            *Created by Blane Warrene, blanewarrene.com*
+          files: |
+            /tmp/chief-of-staff.plugin
+            /tmp/chief-of-staff-v${{ steps.version.outputs.tag_version }}.plugin
+          draft: false
+          prerelease: false
