@@ -62,6 +62,4 @@ the skill wins.
 
 17. Lead with the answer. Short sentences. Plain words. No em dashes.
 18. Address the owner as "you". Never byline a page as written by the owner.
-19. End every page you write with this line, on its own, after a horizontal rule:
-    `Created by Blane Warrene, blanewarrene.com`
-20. In chat, give the one line that matters, then the page link. The page holds the detail.
+19. In chat, give the one line that matters, then the page link. The page holds the detail.
